@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Assessment Form</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    padding:40px 20px;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    transition:0.4s;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    transition:0.4s;
+}
+
+/* Header */
+.header{
+    position:relative;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    margin:0;
+    font-size:28px;
+    font-weight:600;
+    background:linear-gradient(90deg,#667eea,#764ba2);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* Toggle Top Right */
+.toggle-container{
+    position:absolute;
+    top:0;
+    right:0;
+}
+
+/* Sections */
+.section{
+    background:#f9fafc;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.section h2{
+    margin-top:0;
+    font-size:18px;
+    border-left:4px solid #667eea;
+    padding-left:10px;
+}
+
+.row{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.col{
+    flex:1 1 250px;
+}
+
+label{
+    font-weight:500;
+    font-size:14px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    transition:0.3s;
+    font-family:inherit;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#667eea;
+    outline:none;
+    box-shadow:0 0 0 2px rgba(102,126,234,0.2);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,td{
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#667eea;
+    color:white;
+    border-radius:6px;
+}
+
+td{
+    background:#fff;
+    border-bottom:1px solid #eee;
+}
+
+button{
+    padding:10px 18px;
+    border-radius:25px;
+    border:none;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.primary-btn{
+    background:linear-gradient(90deg,#667eea,#764ba2);
+    color:white;
+}
+
+.primary-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(102,126,234,0.4);
+}
+
+.remove-btn{
+    background:#ff4d4d;
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+}
+
+.rating-select{
+    border-radius:20px;
+    background:#eef2ff;
+    border:1px solid #ccd4ff;
+}
+
+/* Toggle Switch */
+.switch{
+    position:relative;
+    display:inline-block;
+    width:50px;
+    height:26px;
+}
+
+.switch input{opacity:0;width:0;height:0;}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    background-color:#ccc;
+    border-radius:34px;
+    top:0;left:0;right:0;bottom:0;
+    transition:.4s;
+}
+
+.slider:before{
+    position:absolute;
+    content:"";
+    height:20px;width:20px;
+    left:3px;bottom:3px;
+    background:white;
+    border-radius:50%;
+    transition:.4s;
+}
+
+input:checked + .slider{
+    background:linear-gradient(90deg,#667eea,#764ba2);
+}
+
+input:checked + .slider:before{
+    transform:translateX(24px);
+}
+
+/* Dark Mode */
+body.dark{
+    background:linear-gradient(135deg,#1f1f2e,#2b2b40);
+}
+
+body.dark .container{
+    background:#2c2c3e;
+    color:#f1f1f1;
+}
+
+body.dark .section{
+    background:#383852;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea{
+    background:#2f2f45;
+    color:#fff;
+    border:1px solid #555;
+}
+
+body.dark th{background:#4444aa;}
+body.dark td{background:#2f2f45;border-bottom:1px solid #444;}
+body.dark .rating-select{background:#444466;border:1px solid #666;}
+body.dark .primary-btn{background:linear-gradient(90deg,#8a8aff,#5f5fff);}
+
+@media(max-width:768px){
+    body{padding:20px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1 id="formTitle">Interview Assessment Form</h1>
+
+<div class="toggle-container">
+<label class="switch">
+<input type="checkbox" id="darkToggle">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<form id="feedbackForm">
+
+<div class="section">
+<h2>Candidate Information</h2>
+<div class="row">
+<div class="col">
+<label>Candidate Name *</label>
+<input type="text" id="candidateName" required>
+</div>
+<div class="col">
+<label>Phone *</label>
+<input type="tel" required>
+</div>
+<div class="col">
+<label>Email *</label>
+<input type="email" required>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Job Information</h2>
+<div class="row">
+<div class="col">
+<label>Job Title *</label>
+<input type="text" required>
+</div>
+<div class="col">
+<label>Job ID</label>
+<input type="text">
+</div>
+<div class="col">
+<label>Job Level</label>
+<input type="text">
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Interview Details</h2>
+<div class="row">
+<div class="col">
+<label>Interview Date *</label>
+<input type="date" required>
+</div>
+<div class="col">
+<label>Interview Type *</label>
+<select required>
+<option value="">Select</option>
+<option>Technical</option>
+<option>Functional</option>
+</select>
+</div>
+<div class="col">
+<label>Interview Mode *</label>
+<select required>
+<option value="">Select</option>
+<option>In-person</option>
+<option>Video</option>
+<option>Phone</option>
+</select>
+</div>
+</div>
+<br>
+<label>Name of Interviewer</label>
+<input type="text">
+</div>
+
+<div class="section">
+<h2>Skill Breakdown</h2>
+<table id="skillsTable">
+<thead>
+<tr>
+<th>Skill</th>
+<th>Required</th>
+<th>Score</th>
+<th>Comments</th>
+<th></th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+<br>
+<button type="button" class="primary-btn" onclick="addSkill()">+ Add Skill</button>
+</div>
+
+<div class="section">
+<h2>Personality Evaluation</h2>
+<div id="personalitySection"></div>
+</div>
+
+<div class="section">
+<h2>Interview Result</h2>
+<select required>
+<option value="">Select Result</option>
+<option>Select</option>
+<option>Reject</option>
+<option>On Hold</option>
+</select>
+<br><br>
+<label>Detailed Feedback</label>
+<textarea rows="4"></textarea>
+<br><br>
+<button type="submit" class="primary-btn">Submit Assessment</button>
+</div>
+
+</form>
+</div>
+
+<script>
+
+// Dynamic Title
+const nameInput=document.getElementById("candidateName");
+const title=document.getElementById("formTitle");
+
+nameInput.addEventListener("input",function(){
+title.textContent=this.value?
+"Interview Assessment Form – "+this.value:
+"Interview Assessment Form";
+});
+
+// Add Skill
+function addSkill(){
+const tbody=document.querySelector("#skillsTable tbody");
+const row=tbody.insertRow();
+row.innerHTML=`
+<td><input type="text" required></td>
+<td><input type="number" min="1" max="10" required></td>
+<td><input type="number" min="1" max="10" required></td>
+<td><input type="text"></td>
+<td><button type="button" class="remove-btn" onclick="this.closest('tr').remove()">X</button></td>
+`;
+}
+
+// Personality Section
+const traits=["Communication Skills","Problem Solving Skills","Cultural Fit","Behavioural Level"];
+const section=document.getElementById("personalitySection");
+
+traits.forEach(trait=>{
+const div=document.createElement("div");
+div.style.marginBottom="15px";
+div.innerHTML=`
+<label>${trait}</label>
+<select class="rating-select" required>
+<option value="">Rating</option>
+<option>1 - Poor</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5 - Excellent</option>
+</select>
+<textarea rows="2" placeholder="Comments (Optional)"></textarea>
+`;
+section.appendChild(div);
+});
+
+["Strength","Weakness","Comments"].forEach(field=>{
+const div=document.createElement("div");
+div.style.marginBottom="15px";
+div.innerHTML=`
+<label>${field}</label>
+<textarea rows="2"></textarea>
+`;
+section.appendChild(div);
+});
+
+// Dark Mode
+const toggle=document.getElementById("darkToggle");
+if(localStorage.getItem("darkMode")==="enabled"){
+document.body.classList.add("dark");
+toggle.checked=true;
+}
+
+toggle.addEventListener("change",function(){
+if(this.checked){
+document.body.classList.add("dark");
+localStorage.setItem("darkMode","enabled");
+}else{
+document.body.classList.remove("dark");
+localStorage.setItem("darkMode","disabled");
+}
+});
+
+// Submit
+document.getElementById("feedbackForm").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Assessment Submitted Successfully!");
+});
+
+</script>
+
+</body>
+</html>
